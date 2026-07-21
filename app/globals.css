@@ -1,26 +1,336 @@
 @import "tailwindcss";
 
+/* ============================================
+   GovernIQ — Dark Command Center Design System
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --giq-black: #06080c;
+  --giq-obsidian: #0c1017;
+  --giq-charcoal: #141a24;
+  --giq-slate: #1c2433;
+  --giq-graphite: #252e3f;
+  --giq-steel: #3a4559;
+  --giq-muted: #5a6a84;
+  --giq-text-dim: #8494ad;
+  --giq-text: #c4d0e0;
+  --giq-text-bright: #e8edf5;
+  --giq-white: #f5f7fa;
+
+  /* Accent — Electric Cyan/Teal */
+  --giq-cyan: #0ef0d8;
+  --giq-cyan-dim: #0bbfac;
+  --giq-cyan-glow: rgba(14, 240, 216, 0.15);
+  --giq-cyan-subtle: rgba(14, 240, 216, 0.06);
+
+  /* Warning — Amber */
+  --giq-amber: #f0a830;
+  --giq-amber-dim: #c88a20;
+  --giq-amber-glow: rgba(240, 168, 48, 0.15);
+
+  /* Danger — Crimson */
+  --giq-red: #f04848;
+  --giq-red-dim: #c83030;
+  --giq-red-glow: rgba(240, 72, 72, 0.15);
+
+  /* Success — Emerald */
+  --giq-green: #30d888;
+  --giq-green-dim: #20b070;
+  --giq-green-glow: rgba(48, 216, 136, 0.15);
+
+  /* Info — Blue */
+  --giq-blue: #4488ff;
+  --giq-blue-glow: rgba(68, 136, 255, 0.15);
+
+  /* Glassmorphism */
+  --giq-glass-bg: rgba(12, 16, 23, 0.7);
+  --giq-glass-border: rgba(58, 69, 89, 0.4);
+  --giq-glass-highlight: rgba(196, 208, 224, 0.05);
+
+  /* Sidebar */
+  --giq-sidebar-width: 260px;
+
+  /* Spacing */
+  --giq-page-padding: 32px;
+
+  /* Radius */
+  --giq-radius-sm: 6px;
+  --giq-radius: 10px;
+  --giq-radius-lg: 16px;
+  --giq-radius-xl: 24px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--giq-black);
+  --color-foreground: var(--giq-text);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-syne);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   Base Reset
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--giq-black);
+  color: var(--giq-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--giq-black);
+  color: var(--giq-text);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--giq-steel);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--giq-muted);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes giq-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes giq-slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes giq-slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes giq-scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes giq-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes giq-pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--giq-cyan-glow);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px var(--giq-cyan-glow);
+  }
+}
+
+@keyframes giq-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes giq-scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes giq-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes giq-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes giq-progressFill {
+  from {
+    width: 0%;
+  }
+}
+
+@keyframes giq-modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes giq-backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.giq-animate-in {
+  animation: giq-fadeIn 0.5s ease-out both;
+}
+
+.giq-glass {
+  background: var(--giq-glass-bg);
+  border: 1px solid var(--giq-glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.giq-card {
+  background: var(--giq-charcoal);
+  border: 1px solid var(--giq-glass-border);
+  border-radius: var(--giq-radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.giq-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--giq-glass-highlight) 20%,
+    rgba(196, 208, 224, 0.12) 50%,
+    var(--giq-glass-highlight) 80%,
+    transparent
+  );
+}
+
+.giq-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--giq-glass-highlight) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: giq-shimmer 2s ease-in-out infinite;
+}
+
+.giq-glow-cyan {
+  box-shadow: 0 0 20px var(--giq-cyan-glow), 0 0 60px rgba(14, 240, 216, 0.05);
+}
+
+.giq-glow-red {
+  box-shadow: 0 0 20px var(--giq-red-glow), 0 0 60px rgba(240, 72, 72, 0.05);
+}
+
+.giq-glow-amber {
+  box-shadow: 0 0 20px var(--giq-amber-glow), 0 0 60px rgba(240, 168, 48, 0.05);
+}
+
+.giq-heading {
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--giq-text-bright);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   Selection Highlight
+   ============================================ */
+
+::selection {
+  background: rgba(14, 240, 216, 0.25);
+  color: var(--giq-white);
 }
